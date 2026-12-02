@@ -1,0 +1,6 @@
+{
+  "name": "مخازن برو",
+  "description": "نظام إدارة المخازن والجرد بالباركود مع دعم الماسحات الخارجية والكاميرا والمزامنة السحابية وتصدير Excel CSV.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

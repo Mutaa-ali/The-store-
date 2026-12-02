@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">مخازن برو</string>
+    <string name="app_tagline">إدارة المخازن والباركود الذكية</string>
+    <string name="auth_subtitle">نظام إدارة المخازن والباركود السحابي</string>
+    <string name="auth_description">سجّل الدخول بحساب Google لمزامنة الأصناف والجرد وحركات المخزن عبر أجهزتك بأمان.</string>
+    <string name="sign_in_with_google">تسجيل الدخول عبر Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_inventory">الأصناف</string>
+    <string name="nav_scanner">الماسح</string>
+    <string name="nav_movements">الحركات</string>
+    <string name="export_csv">تصدير Excel CSV</string>
+</resources>
