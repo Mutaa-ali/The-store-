@@ -1,6 +1,5 @@
 <resources>
-    <string name="app_name">مخازن برو</string>
-    <string name="app_tagline">إدارة المخازن والباركود الذكية</string>
+    <string name="app_name">مخازني</string>
     <string name="auth_subtitle">نظام إدارة المخازن والباركود السحابي</string>
     <string name="auth_description">سجّل الدخول بحساب Google لمزامنة الأصناف والجرد وحركات المخزن عبر أجهزتك بأمان.</string>
     <string name="sign_in_with_google">تسجيل الدخول عبر Google</string>

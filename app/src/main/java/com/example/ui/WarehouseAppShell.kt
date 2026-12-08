@@ -5,23 +5,14 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Add
@@ -33,7 +24,6 @@ import androidx.compose.material.icons.outlined.Dashboard
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -46,9 +36,7 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -58,25 +46,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.R
 import com.example.auth.signOut
 import com.example.data.MovementType
 import com.example.data.UiState
 import com.example.data.WarehouseProduct
-import com.example.scanner.BarcodeLabelCard
 import com.example.scanner.CameraBarcodeScannerDialog
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.InventoryScreen
@@ -122,7 +102,6 @@ fun WarehouseAppShell(
     var cameraTarget by remember { mutableStateOf(CameraTarget.NONE) }
     var editorScanCallback by remember { mutableStateOf<((String) -> Unit)?>(null) }
     var pendingCsvContent by remember { mutableStateOf<String?>(null) }
-    var showBrandDialog by remember { mutableStateOf(false) }
 
     val csvCreateLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
@@ -186,36 +165,10 @@ fun WarehouseAppShell(
             topBar = {
                 TopAppBar(
                     title = {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(12.dp))
-                                .clickable { showBrandDialog = true }
-                                .padding(horizontal = 4.dp, vertical = 2.dp)
-                                .testTag("topbar_brand_logo")
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_brand_logo),
-                                contentDescription = "شعار مخازن برو",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .clip(RoundedCornerShape(9.dp))
-                            )
-                            Column {
-                                Text(
-                                    text = stringResource(R.string.app_name),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = selectedTab.labelAr,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
+                        Text(
+                            text = selectedTab.labelAr,
+                            fontWeight = FontWeight.Bold
+                        )
                     },
                     actions = {
                         IconButton(
@@ -293,19 +246,7 @@ fun WarehouseAppShell(
                 if (isWideScreen) {
                     NavigationRail(
                         modifier = Modifier.fillMaxHeight(),
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        header = {
-                            Image(
-                                painter = painterResource(id = R.drawable.img_brand_logo),
-                                contentDescription = "شعار مخازن برو",
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .padding(vertical = 8.dp)
-                                    .size(44.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .clickable { showBrandDialog = true }
-                            )
-                        }
+                        containerColor = MaterialTheme.colorScheme.surface
                     ) {
                         MainTab.entries.forEach { tab ->
                             val selected = selectedTab == tab
@@ -476,67 +417,6 @@ fun WarehouseAppShell(
             onDismiss = {
                 editorScanCallback = null
                 cameraTarget = CameraTarget.NONE
-            }
-        )
-    }
-
-    if (showBrandDialog) {
-        AlertDialog(
-            onDismissRequest = { showBrandDialog = false },
-            confirmButton = {
-                TextButton(onClick = { showBrandDialog = false }) {
-                    Text("إغلاق")
-                }
-            },
-            title = {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(22.dp),
-                        shadowElevation = 4.dp,
-                        modifier = Modifier.size(96.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_brand_logo),
-                            contentDescription = "شعار مخازن برو",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        text = stringResource(R.string.app_tagline),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            },
-            text = {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    BarcodeLabelCard(
-                        barcode = "MAKHAZEN-PRO",
-                        productName = stringResource(R.string.app_name)
-                    )
-                    if (!userEmail.isNullOrBlank()) {
-                        Text(
-                            text = "الحساب المتصل: $userEmail",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
             }
         )
     }

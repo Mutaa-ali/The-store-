@@ -112,56 +112,25 @@ fun AuthScreen(
                 shadowElevation = 4.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Box {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_warehouse_hero),
-                        contentDescription = "رسم توضيحي لإدارة المخزن بالباركود",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(210.dp)
-                            .clip(RoundedCornerShape(24.dp))
-                    )
-                    Surface(
-                        shape = RoundedCornerShape(18.dp),
-                        shadowElevation = 6.dp,
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(14.dp)
-                            .size(64.dp)
-                            .testTag("auth_brand_logo")
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.img_brand_logo),
-                            contentDescription = "شعار مخازن برو",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
                 Image(
-                    painter = painterResource(id = R.drawable.img_brand_logo),
-                    contentDescription = null,
+                    painter = painterResource(id = R.drawable.img_warehouse_hero),
+                    contentDescription = "رسم توضيحي لإدارة المخزن بالباركود",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
-                        .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                )
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.Bold
+                        .fillMaxWidth()
+                        .height(210.dp)
+                        .clip(RoundedCornerShape(24.dp))
                 )
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold
+            )
 
             Spacer(modifier = Modifier.height(6.dp))
 
